@@ -1,0 +1,19 @@
+# Requires the kube-prometheus-stack CRDs (ServiceMonitor) installed in-cluster.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: model-serving
+  namespace: mlops
+  labels:
+    release: prometheus
+spec:
+  selector:
+    matchLabels:
+      app: model-serving
+  namespaceSelector:
+    matchNames:
+      - mlops
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

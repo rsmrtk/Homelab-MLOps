@@ -1,0 +1,45 @@
+tracking:
+  service:
+    type: ClusterIP
+    port: 5000
+
+  ingress:
+    enabled: true
+    ingressClassName: nginx
+    hostname: mlflow.mlops.local
+
+  extraEnvVars:
+    - name: MLFLOW_S3_ENDPOINT_URL
+      value: "http://minio.mlops.svc.cluster.local:9000"
+    - name: AWS_ACCESS_KEY_ID
+      value: "minioadmin"
+    - name: AWS_SECRET_ACCESS_KEY
+      value: "minioadmin123"
+
+  artifactRoot: "s3://mlflow-artifacts"
+
+  resources:
+    requests:
+      memory: 512Mi
+      cpu: 250m
+    limits:
+      memory: 1Gi
+      cpu: 500m
+
+postgresql:
+  enabled: true
+  auth:
+    username: mlflow
+    password: mlflow123
+    database: mlflow
+  primary:
+    persistence:
+      enabled: true
+      size: 8Gi
+    resources:
+      requests:
+        memory: 256Mi
+        cpu: 100m
+      limits:
+        memory: 512Mi
+        cpu: 250m

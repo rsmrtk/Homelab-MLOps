@@ -1,0 +1,20 @@
+# Local secrets — copy from *.example and never commit real values
+manifests/secrets.yaml
+helm/**/secrets.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.idea/
+
+# ML artifacts
+mlruns/
+*.pkl
+*.joblib

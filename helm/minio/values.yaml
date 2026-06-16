@@ -1,0 +1,36 @@
+auth:
+  rootUser: minioadmin
+  rootPassword: minioadmin123
+
+mode: standalone
+
+persistence:
+  enabled: true
+  size: 20Gi
+
+resources:
+  requests:
+    memory: 512Mi
+    cpu: 250m
+  limits:
+    memory: 1Gi
+    cpu: 500m
+
+service:
+  type: ClusterIP
+  port: 9000
+  consolePort: 9001
+
+ingress:
+  enabled: true
+  ingressClassName: nginx
+  hostname: minio.mlops.local
+  annotations:
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+
+consoleIngress:
+  enabled: true
+  ingressClassName: nginx
+  hostname: minio-console.mlops.local
+
+defaultBuckets: "mlflow-artifacts"
